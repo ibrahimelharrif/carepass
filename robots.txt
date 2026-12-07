@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://carepassghana.com/sitemap.xml
+Sitemap: https://www.carepassghana.com/sitemap.xml
