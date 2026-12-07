@@ -742,7 +742,9 @@
     outline:2px solid var(--teal); outline-offset:3px; border-radius:4px;
   }
   /* App download bar */
-  .appbar{background:var(--navy); color:#fff;}
+  .appbar{position:fixed; top:0; left:0; right:0; z-index:101; background:var(--navy); color:#fff;}
+  body.has-appbar{padding-top:var(--appbar-h,56px);}
+  body.has-appbar header{top:var(--appbar-h,56px);}
   .appbar[hidden]{display:none;}
   .appbar-inner{max-width:1160px; margin:0 auto; padding:9px 16px; display:flex; align-items:center; gap:12px;}
   .appbar-icon{width:36px; height:36px; border-radius:9px; flex:0 0 auto;}
@@ -1571,7 +1573,11 @@
   (function(){
     var bar = document.getElementById('appBar');
     if (!bar) return;
-    try { if (localStorage.getItem('carepassAppBarClosed') === '1') { bar.hidden = true; return; } } catch(e){}
+    var root = document.documentElement;
+    var setBarH = function(){ root.style.setProperty('--appbar-h', bar.offsetHeight + 'px'); };
+    var showBar = function(){ document.body.classList.add('has-appbar'); setBarH(); };
+    var hideBar = function(){ bar.hidden = true; document.body.classList.remove('has-appbar'); };
+    try { if (localStorage.getItem('carepassAppBarClosed') === '1') { hideBar(); return; } } catch(e){}
     var ua = navigator.userAgent || '';
     var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var isAndroid = /Android/i.test(ua);
@@ -1579,9 +1585,11 @@
     if (isIOS) { get.href = 'https://apps.apple.com/app/carepass-gh/id6820919661'; }
     else if (isAndroid) { get.href = 'https://play.google.com/store/apps/details?id=com.fady.carepass&pcampaignid=web_share'; }
     document.getElementById('appBarClose').addEventListener('click', function(){
-      bar.hidden = true;
+      hideBar();
       try { localStorage.setItem('carepassAppBarClosed', '1'); } catch(e){}
     });
+    showBar();
+    window.addEventListener('resize', function(){ if (!bar.hidden) setBarH(); });
   })();
 </script>
 
