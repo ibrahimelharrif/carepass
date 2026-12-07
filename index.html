@@ -741,25 +741,6 @@
   a:focus-visible, button:focus-visible, .acc-head:focus-visible{
     outline:2px solid var(--teal); outline-offset:3px; border-radius:4px;
   }
-  /* App download bar */
-  .appbar{position:fixed; top:0; left:0; right:0; z-index:101; background:var(--navy); color:#fff;}
-  body.has-appbar{padding-top:var(--appbar-h,56px);}
-  body.has-appbar header{top:var(--appbar-h,56px);}
-  .appbar[hidden]{display:none;}
-  .appbar-inner{max-width:1160px; margin:0 auto; padding:9px 16px; display:flex; align-items:center; gap:12px;}
-  .appbar-icon{width:36px; height:36px; border-radius:9px; flex:0 0 auto;}
-  .appbar-text{display:flex; flex-direction:column; min-width:0; line-height:1.3;}
-  .appbar-text strong{font-size:14px; font-weight:600; letter-spacing:-0.01em;}
-  .appbar-text span{font-size:12px; color:rgba(255,255,255,0.72); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .appbar-btn{margin-left:auto; flex:0 0 auto; background:var(--teal); color:#fff; font-size:13.5px; font-weight:600; padding:8px 20px; border-radius:999px; transition:background .2s ease, transform .2s ease;}
-  .appbar-btn:hover{background:var(--teal-dark); transform:translateY(-1px);}
-  .appbar-close{flex:0 0 auto; background:none; border:none; color:rgba(255,255,255,0.55); padding:6px; margin-left:2px; cursor:pointer; line-height:0; border-radius:6px;}
-  .appbar-close:hover{color:#fff;}
-  @media(max-width:480px){
-    .appbar-inner{padding:8px 12px; gap:10px;}
-    .appbar-text span{font-size:11.5px;}
-    .appbar-btn{padding:7px 16px; font-size:13px;}
-  }
 </style>
 </head>
 <body>
@@ -767,21 +748,6 @@
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <a href="#main" class="skip-link" style="position:absolute; left:-999px;">Skip to content</a>
-<!-- App download bar -->
-<div class="appbar" id="appBar" role="region" aria-label="Get the CarePass app">
-  <div class="appbar-inner">
-    <img class="appbar-icon" src="/assets/icon-square.png" alt="CarePass app icon" width="36" height="36">
-    <div class="appbar-text">
-      <strong>CarePass</strong>
-      <span>Your health card, in your pocket</span>
-    </div>
-    <a class="appbar-btn" id="appBarGet" href="/app/">Get</a>
-    <button class="appbar-close" id="appBarClose" type="button" aria-label="Close app download bar">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-    </button>
-  </div>
-</div>
-
 
 <header id="siteHeader">
   <div class="wrap">
@@ -1567,30 +1533,6 @@
   } else {
     countTargets.forEach(el => { el.textContent = el.dataset.target; });
   }
-</script>
-
-<script>
-  (function(){
-    var bar = document.getElementById('appBar');
-    if (!bar) return;
-    var root = document.documentElement;
-    var setBarH = function(){ root.style.setProperty('--appbar-h', bar.offsetHeight + 'px'); };
-    var showBar = function(){ document.body.classList.add('has-appbar'); setBarH(); };
-    var hideBar = function(){ bar.hidden = true; document.body.classList.remove('has-appbar'); };
-    try { if (localStorage.getItem('carepassAppBarClosed') === '1') { hideBar(); return; } } catch(e){}
-    var ua = navigator.userAgent || '';
-    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isAndroid = /Android/i.test(ua);
-    var get = document.getElementById('appBarGet');
-    if (isIOS) { get.href = 'https://apps.apple.com/app/carepass-gh/id6820919661'; }
-    else if (isAndroid) { get.href = 'https://play.google.com/store/apps/details?id=com.fady.carepass&pcampaignid=web_share'; }
-    document.getElementById('appBarClose').addEventListener('click', function(){
-      hideBar();
-      try { localStorage.setItem('carepassAppBarClosed', '1'); } catch(e){}
-    });
-    showBar();
-    window.addEventListener('resize', function(){ if (!bar.hidden) setBarH(); });
-  })();
 </script>
 
 </body>
